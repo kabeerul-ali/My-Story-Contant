@@ -1,0 +1,867 @@
+{
+  "project": {
+    "title": "My Story Content",
+    "format": "original child-friendly 3D cartoon shorts",
+    "language": {
+      "dialogue": "Hindi (Devanagari)",
+      "subtitles": "English (post-production only)",
+      "prompts": "English"
+    },
+    "audience": "children and family co-viewing",
+    "defaults": {
+      "aspect_ratio": "9:16",
+      "target_clip_seconds": 10,
+      "max_clip_seconds": 10,
+      "clip_duration_rule": "Never exceed the active Gemini model/UI limit. If 10 seconds is unavailable, use the largest supported duration at or below 10 seconds and adapt the action/dialogue.",
+      "animation_style": "polished original 3D family-friendly cartoon, rounded appealing shapes, expressive faces, soft detailed materials, colourful cinematic lighting",
+      "music": "soft playful instrumental, low under dialogue",
+      "text_in_video": false
+    },
+    "generation_note": "The user reports their Gemini video generator currently creates up to 10 seconds per clip. Confirm the actual duration selector in the active Gemini interface before each generation; model capabilities differ.",
+    "canon": {
+      "style_reference": {
+        "id": "STYLE_3D_01",
+        "description": "Original high-quality 3D children's animation. Soft rounded forms, expressive readable eyes, tactile but clean fur and fabric, warm cinematic key light, gentle rim light, colourful natural environments, smooth appealing motion, consistent proportions, no imitation of an existing studio or franchise.",
+        "asset_status": "not_created",
+        "create_first": "Generate one clean style reference image before episode clips. Keep it attached wherever style references are supported."
+      },
+      "characters": [
+        {
+          "id": "CHAR_MITTU",
+          "name": "Mittu",
+          "species": "young white rabbit",
+          "age_impression": "about 7 years old",
+          "visual_lock": {
+            "height": "short; slightly shorter than Golu, taller than a tiny forest insect",
+            "body": "small soft rounded childlike body, short limbs, upright posture",
+            "fur": "pure warm white, no spots or patches",
+            "face": "round cheeks, small pink triangular nose, large warm brown eyes",
+            "ears": "two long upright ears; left ear bends gently outward at the tip, right ear remains upright",
+            "clothing": "sky-blue short overalls over a lemon-yellow T-shirt",
+            "accessories": "small orange neckerchief; no shoes",
+            "signature_prop": "small teal-green leaf-shaped satchel worn cross-body",
+            "palette": "white, sky blue, lemon yellow, orange, teal"
+          },
+          "personality": "curious, brave in a gentle way, sometimes impatient, learns by observing",
+          "movement": "light quick hops, ears react to emotion, expressive head tilts",
+          "voice": {
+            "voice_id": "VOICE_MITTU_01",
+            "description": "young childlike Hindi voice, bright and clear, medium-high pitch, warm youthful timbre, natural Indian Hindi pronunciation, lively but never shrill",
+            "pace": "medium, clear syllables",
+            "delivery": "curious and expressive; gentle confidence when solving a problem",
+            "consistency_rule": "Use the same voice preset/recording for every Mittu line. Do not let another character use this voice."
+          },
+          "reference_asset": {
+            "id": "REF_MITTU_TURNAROUND",
+            "status": "not_created",
+            "required_views": [
+              "front full body",
+              "three-quarter",
+              "side",
+              "back",
+              "neutral face",
+              "happy face",
+              "surprised face"
+            ]
+          }
+        },
+        {
+          "id": "CHAR_GOLU",
+          "name": "Golu",
+          "species": "young cinnamon-brown bear cub",
+          "age_impression": "about 8 years old",
+          "visual_lock": {
+            "height": "tallest of the three main characters, broad but cuddly",
+            "body": "round sturdy childlike body, short rounded muzzle, soft belly",
+            "fur": "even cinnamon-brown fur, lighter honey muzzle and belly",
+            "face": "large dark-brown eyes, small dark nose, gentle eyebrows",
+            "ears": "two small round ears on top of head",
+            "clothing": "mint-green hoodie with a single front pocket, no logo",
+            "accessories": "simple yellow wristband on right wrist only",
+            "signature_prop": "none; props belong to a scene only when specified",
+            "palette": "cinnamon brown, honey, mint green, yellow"
+          },
+          "personality": "kind, patient, thoughtful, quietly funny, enjoys helping friends",
+          "movement": "slower careful steps, gentle gestures, warm nods",
+          "voice": {
+            "voice_id": "VOICE_GOLU_01",
+            "description": "young boyish Hindi voice, warm rounded timbre, slightly lower pitch than Mittu, gentle and reassuring, natural Indian Hindi pronunciation",
+            "pace": "unhurried, clear",
+            "delivery": "calm, kind, lightly playful; never gruff or scary",
+            "consistency_rule": "Use the same voice preset/recording for every Golu line. Do not let another character use this voice."
+          },
+          "reference_asset": {
+            "id": "REF_GOLU_TURNAROUND",
+            "status": "not_created",
+            "required_views": [
+              "front full body",
+              "three-quarter",
+              "side",
+              "back",
+              "neutral face",
+              "happy face",
+              "concerned face"
+            ]
+          }
+        },
+        {
+          "id": "CHAR_TARA",
+          "name": "Tara",
+          "species": "young golden-orange squirrel",
+          "age_impression": "about 7 years old",
+          "visual_lock": {
+            "height": "smallest main character, around Mittu's shoulder height",
+            "body": "slim agile childlike body, small paws",
+            "fur": "golden-orange fur, cream muzzle and chest, three subtle darker stripes on back",
+            "face": "large hazel eyes, tiny dark nose, soft rounded cheeks",
+            "tail": "large fluffy curled tail with three darker orange bands; keep shape and bands identical",
+            "clothing": "lavender-purple short jacket with two round wooden buttons",
+            "accessories": "small turquoise hair clip above right eye",
+            "signature_prop": "none unless explicitly assigned by a scene",
+            "palette": "golden orange, cream, lavender, turquoise"
+          },
+          "personality": "inventive, energetic, observant, encouraging, speaks thoughtfully despite quick movement",
+          "movement": "nimble small steps, tail sways for balance, quick but controlled gestures",
+          "voice": {
+            "voice_id": "VOICE_TARA_01",
+            "description": "young girl childlike Hindi voice, clear bright timbre, medium-high pitch, slightly quicker rhythm than Mittu, natural Indian Hindi pronunciation",
+            "pace": "brisk but intelligible",
+            "delivery": "optimistic, clever, warm; never squeaky",
+            "consistency_rule": "Use the same voice preset/recording for every Tara line. Do not let another character use this voice."
+          },
+          "reference_asset": {
+            "id": "REF_TARA_TURNAROUND",
+            "status": "not_created",
+            "required_views": [
+              "front full body",
+              "three-quarter",
+              "side",
+              "back",
+              "neutral face",
+              "happy face",
+              "excited face"
+            ]
+          }
+        }
+      ],
+      "narrator": {
+        "id": "NARRATOR_01",
+        "voice_id": "VOICE_NARRATOR_01",
+        "description": "warm adult Indian Hindi storyteller voice, gender-neutral/soft feminine presentation, medium pitch, clear gentle articulation, friendly and reassuring",
+        "rule": "Narrator is off-screen voice-over only. Narrator is never shown as a character. Narrator speaks only where an exact narrator line is listed."
+      },
+      "dialogue_policy": "A line belongs only to its listed speaker_id. All other characters are silent and do not lip-sync. No ad-libs, no paraphrasing, no overlapping voices, no extra dialogue."
+    },
+    "stories": [
+      {
+        "id": "VIDEO_01",
+        "sequence": 1,
+        "title_hi": "मिट्ठू और चमकता बीज",
+        "working_title_en": "Mittu and the Glowing Seed",
+        "theme": "patience and caring for nature",
+        "hook": "A tiny seed glows in Mittu's paws, then suddenly goes dark.",
+        "moral_hi": "अच्छी चीज़ों को बढ़ने के लिए समय और देखभाल चाहिए।",
+        "characters_used": [
+          "CHAR_MITTU",
+          "CHAR_GOLU",
+          "CHAR_TARA"
+        ],
+        "status": "pending",
+        "target_total_seconds": 30,
+        "clips": [
+          {
+            "scene_id": "VIDEO_01_SCENE_01",
+            "clip_number": 1,
+            "duration_target_seconds": 10,
+            "location": "sunny woodland clearing, soft moss, one small patch of rich soil, morning golden light",
+            "characters_on_screen": [
+              "CHAR_MITTU",
+              "CHAR_GOLU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V01_S01_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "अरे! यह बीज चमक क्यों रहा है?",
+                "subtitle_en": "Hey! Why is this seed glowing?",
+                "delivery": "soft wonder, curious, medium pace",
+                "timing_seconds": "2.0-4.5"
+              }
+            ],
+            "audio": {
+              "ambience": "gentle birds and soft forest breeze",
+              "sfx": [
+                "tiny magical sparkle when seed glows"
+              ],
+              "music": "soft curious marimba, very low",
+              "forbidden": "No other voices or spoken words."
+            },
+            "continuity_start": "Mittu stands center holding a tiny glowing golden seed in both paws; Golu stands one step to Mittu's right.",
+            "continuity_end": "The seed's glow fades; Mittu looks puzzled and Golu leans closer silently.",
+            "video_prompt_en": "Create a 10-second vertical 9:16 polished original 3D children's cartoon clip. Use approved reference images STYLE_3D_01, CHAR_MITTU, and CHAR_GOLU. Preserve their exact canonical designs, clothes, colours, proportions, faces and accessories. In a sunny woodland clearing with soft moss and a small patch of rich soil, warm morning light. Medium close-up at child eye level; slow gentle push-in. Mittu, the white rabbit in sky-blue overalls and yellow shirt, holds one tiny glowing golden seed in both paws. The seed gives a soft pulse of light, then its glow gently fades. Mittu's ears lift in wonder and then tilt with puzzlement. Golu, the cinnamon-brown bear cub in a mint hoodie, leans closer and silently observes. ONLY Mittu speaks this exact Hindi line: अरे! यह बीज चमक क्यों रहा है? Golu remains completely silent with no lip movement. Warm childlike Mittu voice only. Gentle birds, breeze, one sparkle sound; soft low marimba. Start with the seed glowing; end with the seed dim and Mittu puzzled. No extra characters, no additional dialogue, no voice-over, no text, no subtitles, no logos, no redesign, no sudden cut."
+          },
+          {
+            "scene_id": "VIDEO_01_SCENE_02",
+            "clip_number": 2,
+            "duration_target_seconds": 10,
+            "location": "same woodland clearing, same soil patch, warm morning light",
+            "characters_on_screen": [
+              "CHAR_MITTU",
+              "CHAR_GOLU",
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V01_S02_L01",
+                "speaker_id": "CHAR_TARA",
+                "exact_text_hi": "इसे मिट्टी और पानी चाहिए, जल्दी नहीं!",
+                "subtitle_en": "It needs soil and water, not a hurry!",
+                "delivery": "bright, helpful, clear",
+                "timing_seconds": "4.0-7.0"
+              }
+            ],
+            "audio": {
+              "ambience": "same gentle woodland ambience",
+              "sfx": [
+                "soft soil pat",
+                "small water pour"
+              ],
+              "music": "gentle hopeful plucks, low",
+              "forbidden": "Mittu and Golu do not speak."
+            },
+            "continuity_start": "Match previous final frame: dim seed in Mittu's paws; Golu beside Mittu.",
+            "continuity_end": "Seed is planted in the soil and receives a small pour of water; all three watch quietly.",
+            "video_prompt_en": "Create a 10-second vertical 9:16 continuation. Attach the same STYLE_3D_01, CHAR_MITTU, CHAR_GOLU and CHAR_TARA references. Keep all designs identical. Same woodland clearing, same soil patch, same morning light and screen positions. Medium shot with a gentle side dolly. Tara, the golden-orange squirrel with striped fluffy tail, lavender jacket and turquoise clip, enters from frame right carrying a tiny leaf cup of water. She points gently to the soil. Mittu carefully places the golden seed into the soil; Tara pours a small amount of water. Golu watches with a supportive smile. ONLY Tara speaks this exact Hindi line: इसे मिट्टी और पानी चाहिए, जल्दी नहीं! Tara alone lip-syncs. Mittu and Golu remain silent with closed mouths. Natural bright Tara voice. Soft soil pat and water pour; gentle hopeful music. End with all three looking at the planted seed. No extra dialogue, no other voices, no text or subtitles, no redesign, no sudden scene change."
+          },
+          {
+            "scene_id": "VIDEO_01_SCENE_03",
+            "clip_number": 3,
+            "duration_target_seconds": 10,
+            "location": "same woodland clearing, tiny sprout in the soil, sunlight brighter",
+            "characters_on_screen": [
+              "CHAR_MITTU",
+              "CHAR_GOLU",
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V01_S03_L01",
+                "speaker_id": "CHAR_GOLU",
+                "exact_text_hi": "देखो, धैर्य से नन्हा पौधा उग आया!",
+                "subtitle_en": "Look, with patience a little sprout has grown!",
+                "delivery": "warm gentle delight, unhurried",
+                "timing_seconds": "4.0-7.5"
+              }
+            ],
+            "audio": {
+              "ambience": "birds and soft breeze",
+              "sfx": [
+                "gentle magical sprout pop",
+                "soft sparkle"
+              ],
+              "music": "warm uplifting resolving notes, low",
+              "forbidden": "Mittu and Tara do not speak."
+            },
+            "continuity_start": "Same three friends watching the watered soil; seed is beneath the soil.",
+            "continuity_end": "A tiny green sprout stands upright; all three smile silently, Mittu gives it a careful thumbs-up/paw gesture.",
+            "video_prompt_en": "Create a 10-second vertical 9:16 final clip, matching the previous two clips exactly. Use the same approved style and character references. Same clearing and exact soil patch; gentle time-passage feeling shown by a soft sunlight shift, not a hard scene cut. Close-up of the soil as a tiny green sprout slowly emerges, then pull back to a medium shot of Mittu, Golu and Tara. Golu smiles warmly and gestures toward the sprout. ONLY Golu speaks this exact Hindi line: देखो, धैर्य से नन्हा पौधा उग आया! Golu alone lip-syncs with his established warm lower childlike voice. Mittu and Tara remain silent, smiling with closed mouths. Soft birds, gentle sprout pop and sparkle; warm resolving music. End on the three friends admiring the sprout. No extra speech, no text, no subtitles, no logos, no redesign."
+          }
+        ],
+        "publishing": {
+          "youtube_title": "मिट्ठू और चमकता बीज 🌱 | बच्चों की प्यारी हिंदी कार्टून कहानी",
+          "youtube_description": "एक नन्हा चमकता बीज मिट्ठू को सिखाता है कि हर अच्छी चीज़ को बढ़ने के लिए समय और देखभाल चाहिए। बच्चों के लिए एक प्यारी, मज़ेदार हिंदी 3D कार्टून कहानी।",
+          "youtube_hashtags": [
+            "#HindiCartoon",
+            "#KidsStory",
+            "#MoralStory",
+            "#3DCartoon",
+            "#HindiKahani"
+          ],
+          "youtube_tags": [
+            "hindi cartoon story",
+            "kids moral story hindi",
+            "3d cartoon for kids",
+            "mittu rabbit story",
+            "patience story for children",
+            "hindi kahani"
+          ],
+          "instagram_caption": "एक छोटा सा बीज, और धैर्य का प्यारा सबक 🌱 मिट्ठू के साथ सीखें कि अच्छी चीज़ों को समय और देखभाल चाहिए!",
+          "instagram_hashtags": [
+            "#HindiCartoon",
+            "#KidsReels",
+            "#HindiKahani",
+            "#3DAnimation",
+            "#KidsStories",
+            "#MoralStory"
+          ],
+          "thumbnail_concept": "Mittu holding a tiny glowing golden seed close to camera, wide curious eyes, Golu softly surprised behind him, bright forest background; no text baked into image.",
+          "audience_question": "आप कौन-सा पौधा लगाना चाहेंगे?"
+        }
+      },
+      {
+        "id": "VIDEO_02",
+        "sequence": 2,
+        "title_hi": "गोलू का छोटा पुल",
+        "working_title_en": "Golu's Little Bridge",
+        "theme": "teamwork and asking for help",
+        "hook": "Golu reaches a tiny stream, but his favourite berry basket is on the other side.",
+        "moral_hi": "मिलकर काम करने से मुश्किल काम भी आसान हो जाता है।",
+        "characters_used": [
+          "CHAR_GOLU",
+          "CHAR_MITTU",
+          "CHAR_TARA"
+        ],
+        "status": "pending",
+        "target_total_seconds": 30,
+        "clips": [
+          {
+            "scene_id": "VIDEO_02_SCENE_01",
+            "clip_number": 1,
+            "duration_target_seconds": 10,
+            "location": "shallow sparkling forest stream, smooth stones, sunny afternoon",
+            "characters_on_screen": [
+              "CHAR_GOLU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V02_S01_L01",
+                "speaker_id": "CHAR_GOLU",
+                "exact_text_hi": "अरे! मेरी बेरों की टोकरी उस पार रह गई!",
+                "subtitle_en": "Oh! My berry basket is on the other side!",
+                "delivery": "mild surprise, gentle concern",
+                "timing_seconds": "2.0-5.5"
+              }
+            ],
+            "audio": {
+              "ambience": "soft flowing water and birds",
+              "sfx": [
+                "tiny water splashes"
+              ],
+              "music": "light playful plucks, low",
+              "forbidden": "No other voices."
+            },
+            "continuity_start": "Golu stands on the near bank, looking across a narrow shallow stream at a small basket of berries.",
+            "continuity_end": "Golu looks from the basket to two nearby fallen branches, thinking.",
+            "video_prompt_en": "Vertical 9:16 original polished 3D children's cartoon, 10 seconds or active model maximum at or below 10. Use STYLE_3D_01 and CHAR_GOLU reference exactly. Sunny afternoon at a shallow sparkling forest stream with smooth safe stepping stones. Medium-wide shot at child eye level, slow pan from Golu to a small berry basket on the opposite bank. Golu, cinnamon-brown bear cub in mint hoodie and yellow right wristband, notices the basket and looks mildly concerned. ONLY Golu says: अरे! मेरी बेरों की टोकरी उस पार रह गई! Golu alone lip-syncs. No other character appears or speaks. Soft flowing water, birds, small splashes, low playful music. End with Golu noticing two sturdy fallen branches nearby. No danger, no extra dialogue, no text, no subtitles, no logos, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_02_SCENE_02",
+            "clip_number": 2,
+            "duration_target_seconds": 10,
+            "location": "same stream and banks, same sunny afternoon",
+            "characters_on_screen": [
+              "CHAR_GOLU",
+              "CHAR_MITTU",
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V02_S02_L01",
+                "speaker_id": "CHAR_TARA",
+                "exact_text_hi": "हम तीनों मिलकर सुरक्षित पुल बना सकते हैं!",
+                "subtitle_en": "The three of us can make a safe little bridge together!",
+                "delivery": "confident, encouraging, clear",
+                "timing_seconds": "4.0-7.5"
+              }
+            ],
+            "audio": {
+              "ambience": "same stream ambience",
+              "sfx": [
+                "branches gently placed on grass",
+                "soft rope-like leaf rustle"
+              ],
+              "music": "hopeful playful rhythm, low",
+              "forbidden": "Mittu and Golu remain silent."
+            },
+            "continuity_start": "Golu beside two fallen branches on the near bank, basket visible across stream.",
+            "continuity_end": "A short stable branch bridge lies across the narrow stream; friends stand back to inspect it.",
+            "video_prompt_en": "Vertical 9:16 3D cartoon continuation. Attach the same STYLE_3D_01 and exact references for CHAR_GOLU, CHAR_MITTU and CHAR_TARA. Same stream, same basket position, same afternoon lighting. Medium shot, steady camera with a gentle lateral move. Mittu and Tara arrive. Tara points out a simple safe solution; the three friends carefully lay two sturdy branches side by side across the narrow shallow stream, with the ends resting securely on the banks. No one jumps or takes risks. ONLY Tara says: हम तीनों मिलकर सुरक्षित पुल बना सकते हैं! Tara alone lip-syncs. Mittu and Golu stay silent, mouths closed, helping with gestures. Soft water, branch placement sounds, low hopeful music. End with the bridge in place and all three inspecting it. No extra voices, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_02_SCENE_03",
+            "clip_number": 3,
+            "duration_target_seconds": 10,
+            "location": "same stream, completed small branch bridge, sunny afternoon",
+            "characters_on_screen": [
+              "CHAR_GOLU",
+              "CHAR_MITTU",
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V02_S03_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "वाह! साथ मिलकर काम कितना आसान हो गया!",
+                "subtitle_en": "Wow! Working together made it so much easier!",
+                "delivery": "happy, relieved, lively",
+                "timing_seconds": "4.0-7.5"
+              }
+            ],
+            "audio": {
+              "ambience": "flowing stream and birds",
+              "sfx": [
+                "gentle footsteps on stable bridge",
+                "basket handle creak"
+              ],
+              "music": "warm cheerful resolution, low",
+              "forbidden": "Golu and Tara do not speak."
+            },
+            "continuity_start": "Bridge is stable across the stream; berry basket remains on far bank.",
+            "continuity_end": "Golu safely carries basket back; all three friends smile together on near bank.",
+            "video_prompt_en": "Vertical 9:16 final 3D cartoon clip with the same character and style references. Continue from the completed stable branch bridge; preserve stream geography and basket position. Wide shot then gentle push-in. Golu carefully walks across the low stable bridge, picks up the berry basket, and returns safely while Mittu and Tara wait on the bank. ONLY Mittu says: वाह! साथ मिलकर काम कितना आसान हो गया! Mittu alone lip-syncs; Golu and Tara remain silent. Natural bright Mittu voice. Water ambience, soft safe footsteps, warm cheerful music. End with the three friends smiling beside the basket. No risky movement, no extra dialogue, no text, no subtitles, no logos, no redesign."
+          }
+        ],
+        "publishing": {
+          "youtube_title": "गोलू का छोटा पुल 🌉 | मिलकर काम करने की सीख | Hindi Cartoon",
+          "youtube_description": "जब गोलू की टोकरी नदी के उस पार रह जाती है, तो दोस्त मिलकर एक आसान हल निकालते हैं। बच्चों के लिए टीमवर्क पर प्यारी हिंदी कार्टून कहानी।",
+          "youtube_hashtags": [
+            "#HindiCartoon",
+            "#Teamwork",
+            "#KidsStory",
+            "#HindiKahani",
+            "#3DCartoon"
+          ],
+          "youtube_tags": [
+            "teamwork story for kids hindi",
+            "hindi cartoon",
+            "golu bear story",
+            "kids moral story",
+            "friendship story hindi",
+            "3d animation kids"
+          ],
+          "instagram_caption": "दोस्त साथ हों तो मुश्किल काम भी आसान! 🌉 गोलू और दोस्तों की टीमवर्क वाली कहानी।",
+          "instagram_hashtags": [
+            "#Teamwork",
+            "#KidsReels",
+            "#HindiCartoon",
+            "#FriendshipStory",
+            "#HindiKahani",
+            "#3DAnimation"
+          ],
+          "thumbnail_concept": "Golu looking at a tiny stream with the berry basket across it; Mittu and Tara ready to help; bright clear expressions; no text.",
+          "audience_question": "आप अपने दोस्तों की मदद कैसे करते हैं?"
+        }
+      },
+      {
+        "id": "VIDEO_03",
+        "sequence": 3,
+        "title_hi": "तारा और खोई हुई आवाज़",
+        "working_title_en": "Tara and the Missing Echo",
+        "theme": "curiosity, calm thinking, and checking before assuming",
+        "hook": "Tara calls into a little hill cave, but no echo comes back.",
+        "moral_hi": "घबराने से पहले शांत होकर ध्यान से देखना चाहिए।",
+        "characters_used": [
+          "CHAR_TARA",
+          "CHAR_MITTU"
+        ],
+        "status": "pending",
+        "target_total_seconds": 30,
+        "clips": [
+          {
+            "scene_id": "VIDEO_03_SCENE_01",
+            "clip_number": 1,
+            "duration_target_seconds": 10,
+            "location": "small friendly grassy hill with a shallow open cave, bright daytime",
+            "characters_on_screen": [
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V03_S01_L01",
+                "speaker_id": "CHAR_TARA",
+                "exact_text_hi": "हैलो! मेरी आवाज़ वापस क्यों नहीं आई?",
+                "subtitle_en": "Hello! Why didn't my voice come back?",
+                "delivery": "curious, lightly puzzled",
+                "timing_seconds": "2.0-5.5"
+              }
+            ],
+            "audio": {
+              "ambience": "soft breeze and distant birds",
+              "sfx": [
+                "one gentle hand clap with a short natural echo fading"
+              ],
+              "music": "curious soft notes, low",
+              "forbidden": "No other voices; no spooky whisper."
+            },
+            "continuity_start": "Tara stands outside a small bright open cave in a grassy hill.",
+            "continuity_end": "Tara tilts her head and looks toward a leafy branch near the cave entrance.",
+            "video_prompt_en": "Vertical 9:16 original friendly 3D children's cartoon. Use STYLE_3D_01 and exact CHAR_TARA reference. Bright daytime on a grassy hill; the cave is small, shallow, sunlit and welcoming, never dark or scary. Medium shot, gentle push toward Tara. Tara calls softly toward the cave and listens; only a tiny natural echo fades quickly. ONLY Tara says: हैलो! मेरी आवाज़ वापस क्यों नहीं आई? Tara alone lip-syncs. No narrator and no other character. Soft breeze, distant birds, one gentle clap echo, quiet curious music. End with Tara tilting her head and noticing a leafy branch near the entrance. No scary effects, no extra voices, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_03_SCENE_02",
+            "clip_number": 2,
+            "duration_target_seconds": 10,
+            "location": "same sunlit cave entrance and grassy hill",
+            "characters_on_screen": [
+              "CHAR_TARA",
+              "CHAR_MITTU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V03_S02_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "शायद पत्तियाँ आवाज़ को रोक रही हैं!",
+                "subtitle_en": "Maybe the leaves are blocking the sound!",
+                "delivery": "thoughtful, gentle discovery",
+                "timing_seconds": "4.0-7.0"
+              }
+            ],
+            "audio": {
+              "ambience": "same breeze and birds",
+              "sfx": [
+                "leaves rustling softly"
+              ],
+              "music": "light discovery notes, low",
+              "forbidden": "Tara remains silent."
+            },
+            "continuity_start": "Tara looks at leafy branch near the cave entrance.",
+            "continuity_end": "Mittu gently moves the loose leafy branch aside; cave opening is clear.",
+            "video_prompt_en": "Vertical 9:16 continuation. Attach exact STYLE_3D_01, CHAR_TARA and CHAR_MITTU references. Same sunlit shallow cave and grassy hill; match previous framing and light. Medium two-shot, slow small pan. Mittu arrives beside Tara, notices a loose leafy branch partly covering the cave opening, and points to it. Mittu gently moves the branch aside without breaking it. ONLY Mittu says: शायद पत्तियाँ आवाज़ को रोक रही हैं! Mittu alone lip-syncs. Tara remains silent with closed mouth, listening. Soft leaves rustle, breeze and birds; gentle discovery music. End with the cave opening clear and both friends ready to test again. No spooky imagery, no extra dialogue, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_03_SCENE_03",
+            "clip_number": 3,
+            "duration_target_seconds": 10,
+            "location": "same clear cave entrance, sunny grassy hill",
+            "characters_on_screen": [
+              "CHAR_TARA",
+              "CHAR_MITTU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V03_S03_L01",
+                "speaker_id": "CHAR_TARA",
+                "exact_text_hi": "अब सुनाई दी! शांत रहकर सोचने से हल मिला!",
+                "subtitle_en": "There it is! Staying calm helped us find the answer!",
+                "delivery": "delighted, relieved, clear",
+                "timing_seconds": "3.5-8.0"
+              }
+            ],
+            "audio": {
+              "ambience": "soft breeze and birds",
+              "sfx": [
+                "clear gentle echo of a single clap"
+              ],
+              "music": "happy gentle resolving notes, low",
+              "forbidden": "Mittu remains silent."
+            },
+            "continuity_start": "Cave opening is clear; Tara and Mittu stand outside.",
+            "continuity_end": "Tara and Mittu exchange a happy silent nod as the echo fades.",
+            "video_prompt_en": "Vertical 9:16 final continuation using the same approved references. Same clear cave entrance, sunny hill, identical character designs. Close-up on Tara listening, then a gentle pull back to both friends. Tara claps once softly; a clear gentle echo returns from the open cave. Tara smiles with relief and looks at Mittu. ONLY Tara says: अब सुनाई दी! शांत रहकर सोचने से हल मिला! Tara alone lip-syncs; Mittu stays silent with a closed mouth and smiles. Soft breeze, birds and one clear natural echo; warm resolving music. End with both friends exchanging a happy silent nod. No additional voices, no scary effects, no text, no subtitles, no redesign."
+          }
+        ],
+        "publishing": {
+          "youtube_title": "तारा की खोई हुई आवाज़ 🔊 | मज़ेदार हिंदी कार्टून कहानी",
+          "youtube_description": "तारा को पहाड़ी की गुफा में अपनी आवाज़ की गूँज नहीं सुनाई देती। क्या मिट्ठू और तारा मिलकर इसका कारण ढूँढ पाएँगे? बच्चों के लिए एक प्यारी जिज्ञासा भरी कहानी।",
+          "youtube_hashtags": [
+            "#HindiCartoon",
+            "#KidsStory",
+            "#Curiosity",
+            "#HindiKahani",
+            "#3DAnimation"
+          ],
+          "youtube_tags": [
+            "echo story for kids hindi",
+            "curiosity story kids",
+            "hindi cartoon story",
+            "tara squirrel story",
+            "kids learning story",
+            "3d cartoon hindi"
+          ],
+          "instagram_caption": "आवाज़ की गूँज कहाँ गई? 🔊 तारा और मिट्ठू के साथ एक छोटी-सी खोज!",
+          "instagram_hashtags": [
+            "#KidsReels",
+            "#HindiCartoon",
+            "#Curiosity",
+            "#HindiKahani",
+            "#3DAnimation",
+            "#KidsStories"
+          ],
+          "thumbnail_concept": "Tara cupping one paw near her ear at a bright friendly cave entrance, Mittu pointing at leafy branch; curious expressions, no text.",
+          "audience_question": "क्या आपने कभी पहाड़ या खाली कमरे में अपनी आवाज़ की गूँज सुनी है?"
+        }
+      },
+      {
+        "id": "VIDEO_04",
+        "sequence": 4,
+        "title_hi": "मिट्ठू की ईमानदार घंटी",
+        "working_title_en": "Mittu's Honest Little Bell",
+        "theme": "honesty and taking responsibility",
+        "hook": "A tiny golden bell rolls to Mittu's feet, and a worried friend is searching for it.",
+        "moral_hi": "सच बोलने और गलती सुधारने से भरोसा बना रहता है।",
+        "characters_used": [
+          "CHAR_MITTU",
+          "CHAR_GOLU"
+        ],
+        "status": "pending",
+        "target_total_seconds": 30,
+        "clips": [
+          {
+            "scene_id": "VIDEO_04_SCENE_01",
+            "clip_number": 1,
+            "duration_target_seconds": 10,
+            "location": "colourful woodland path beside a flower patch, sunny morning",
+            "characters_on_screen": [
+              "CHAR_MITTU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V04_S01_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "अरे, यह छोटी घंटी किसकी है?",
+                "subtitle_en": "Oh, whose little bell is this?",
+                "delivery": "curious, gentle",
+                "timing_seconds": "2.0-4.5"
+              }
+            ],
+            "audio": {
+              "ambience": "birds and breeze",
+              "sfx": [
+                "tiny bell roll and one soft chime"
+              ],
+              "music": "light curious plucks, low",
+              "forbidden": "No other voices."
+            },
+            "continuity_start": "Mittu walks along a flower-lined woodland path.",
+            "continuity_end": "Mittu holds the small golden bell and looks around.",
+            "video_prompt_en": "Vertical 9:16 original polished 3D children's cartoon, use exact STYLE_3D_01 and CHAR_MITTU references. Sunny woodland path beside colourful flowers. Medium close-up, gentle tilt down as a tiny golden bell rolls safely to Mittu's feet. Mittu picks it up carefully and looks around. ONLY Mittu says: अरे, यह छोटी घंटी किसकी है? Mittu alone lip-syncs. Soft birds, breeze and one tiny bell chime; low curious music. End with Mittu holding the bell and looking around. No other characters, no extra dialogue, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_04_SCENE_02",
+            "clip_number": 2,
+            "duration_target_seconds": 10,
+            "location": "same flower-lined woodland path",
+            "characters_on_screen": [
+              "CHAR_MITTU",
+              "CHAR_GOLU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V04_S02_L01",
+                "speaker_id": "CHAR_GOLU",
+                "exact_text_hi": "मैं अपनी घंटी ढूँढ रहा था।",
+                "subtitle_en": "I was looking for my bell.",
+                "delivery": "concerned but calm, warm voice",
+                "timing_seconds": "3.0-5.5"
+              }
+            ],
+            "audio": {
+              "ambience": "same birds and breeze",
+              "sfx": [
+                "soft footsteps on grass"
+              ],
+              "music": "gentle empathetic notes, low",
+              "forbidden": "Mittu remains silent."
+            },
+            "continuity_start": "Mittu holds the found bell on the same path.",
+            "continuity_end": "Golu recognizes the bell; Mittu looks thoughtful and ready to return it.",
+            "video_prompt_en": "Vertical 9:16 continuation with exact STYLE_3D_01, CHAR_MITTU and CHAR_GOLU references. Same path, flower patch and morning light. Medium two-shot, stable camera. Golu walks into frame looking around, notices the golden bell in Mittu's paws and stops with a relieved expression. ONLY Golu says: मैं अपनी घंटी ढूँढ रहा था। Golu alone lip-syncs with his fixed warm voice. Mittu remains silent, listening with closed mouth. Soft footsteps, birds and breeze, gentle music. End with Golu looking at the bell and Mittu preparing to hand it over. No extra voices, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_04_SCENE_03",
+            "clip_number": 3,
+            "duration_target_seconds": 10,
+            "location": "same woodland path, warm sunlight",
+            "characters_on_screen": [
+              "CHAR_MITTU",
+              "CHAR_GOLU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V04_S03_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "मुझे यह मिली थी, लो तुम्हारी घंटी!",
+                "subtitle_en": "I found it. Here is your bell!",
+                "delivery": "honest, friendly, clear",
+                "timing_seconds": "2.5-6.0"
+              }
+            ],
+            "audio": {
+              "ambience": "birds and breeze",
+              "sfx": [
+                "one happy bell chime"
+              ],
+              "music": "warm cheerful resolution, low",
+              "forbidden": "Golu remains silent."
+            },
+            "continuity_start": "Golu stands before Mittu, looking at the bell.",
+            "continuity_end": "Golu has the bell; both friends share a grateful smile.",
+            "video_prompt_en": "Vertical 9:16 final continuation. Use exact same approved style and character references. Same path and lighting. Close-up on Mittu honestly offering the golden bell to Golu; Golu accepts it gently and smiles. ONLY Mittu says: मुझे यह मिली थी, लो तुम्हारी घंटी! Mittu alone lip-syncs. Golu remains silent with a grateful expression and closed mouth. One happy bell chime, birds, breeze and warm resolving music. End on both friends smiling. No extra dialogue, no text, no subtitles, no logos, no redesign."
+          }
+        ],
+        "publishing": {
+          "youtube_title": "मिट्ठू की ईमानदार घंटी 🔔 | बच्चों की हिंदी नैतिक कहानी",
+          "youtube_description": "मिट्ठू को रास्ते में एक छोटी घंटी मिलती है। वह उसे उसके सही मालिक तक कैसे पहुँचाता है? ईमानदारी पर एक प्यारी हिंदी 3D कार्टून कहानी।",
+          "youtube_hashtags": [
+            "#HindiCartoon",
+            "#Honesty",
+            "#KidsMoralStory",
+            "#HindiKahani",
+            "#3DCartoon"
+          ],
+          "youtube_tags": [
+            "honesty story for kids hindi",
+            "hindi moral story",
+            "mittu rabbit cartoon",
+            "kids cartoon hindi",
+            "honesty for children",
+            "3d animation"
+          ],
+          "instagram_caption": "एक छोटी घंटी और ईमानदारी की बड़ी सीख 🔔 मिट्ठू की प्यारी कहानी!",
+          "instagram_hashtags": [
+            "#Honesty",
+            "#KidsReels",
+            "#HindiCartoon",
+            "#MoralStory",
+            "#HindiKahani",
+            "#3DAnimation"
+          ],
+          "thumbnail_concept": "Mittu carefully holding a tiny golden bell, Golu smiling with relief in the background; bright flower path, no text.",
+          "audience_question": "अगर आपको किसी की खोई हुई चीज़ मिले तो आप क्या करेंगे?"
+        }
+      },
+      {
+        "id": "VIDEO_05",
+        "sequence": 5,
+        "title_hi": "नन्हा बादल और मीठी बारिश",
+        "working_title_en": "The Little Cloud and the Gentle Rain",
+        "theme": "sharing and caring for others",
+        "hook": "A tiny cloud has only a few raindrops, while a thirsty flower droops below.",
+        "moral_hi": "अपनी छोटी-सी मदद भी किसी के लिए बहुत बड़ी हो सकती है।",
+        "characters_used": [
+          "CHAR_TARA",
+          "CHAR_GOLU",
+          "CHAR_MITTU"
+        ],
+        "status": "pending",
+        "target_total_seconds": 30,
+        "clips": [
+          {
+            "scene_id": "VIDEO_05_SCENE_01",
+            "clip_number": 1,
+            "duration_target_seconds": 10,
+            "location": "sunny meadow with one drooping flower, bright gentle sky",
+            "characters_on_screen": [
+              "CHAR_TARA"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V05_S01_L01",
+                "speaker_id": "CHAR_TARA",
+                "exact_text_hi": "यह फूल प्यासा लग रहा है!",
+                "subtitle_en": "This flower looks thirsty!",
+                "delivery": "concerned, kind, clear",
+                "timing_seconds": "2.0-4.5"
+              }
+            ],
+            "audio": {
+              "ambience": "meadow breeze and birds",
+              "sfx": [
+                "soft leaf rustle"
+              ],
+              "music": "gentle thoughtful notes, low",
+              "forbidden": "No other voices."
+            },
+            "continuity_start": "Tara stands in a sunny meadow beside a drooping little flower.",
+            "continuity_end": "Tara looks up and notices a tiny fluffy cloud overhead.",
+            "video_prompt_en": "Vertical 9:16 polished original 3D children's cartoon. Use STYLE_3D_01 and exact CHAR_TARA reference. Sunny meadow, one small drooping flower, soft blue sky. Medium shot, tilt from the flower to Tara's concerned face. Tara kneels beside the flower and notices its dry soil. ONLY Tara says: यह फूल प्यासा लग रहा है! Tara alone lip-syncs. Gentle meadow breeze, birds and soft leaf rustle; quiet caring music. End with Tara looking upward at a tiny fluffy cloud. No other voices or characters, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_05_SCENE_02",
+            "clip_number": 2,
+            "duration_target_seconds": 10,
+            "location": "same sunny meadow, tiny cloud above the flower",
+            "characters_on_screen": [
+              "CHAR_TARA",
+              "CHAR_GOLU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V05_S02_L01",
+                "speaker_id": "CHAR_GOLU",
+                "exact_text_hi": "मेरे पास थोड़ा पानी है, हम मदद करेंगे!",
+                "subtitle_en": "I have a little water; we can help!",
+                "delivery": "gentle, reassuring, warm",
+                "timing_seconds": "3.5-7.0"
+              }
+            ],
+            "audio": {
+              "ambience": "same meadow breeze",
+              "sfx": [
+                "small water trickle"
+              ],
+              "music": "hopeful gentle plucks, low",
+              "forbidden": "Tara remains silent."
+            },
+            "continuity_start": "Tara looks up at the tiny cloud beside the drooping flower.",
+            "continuity_end": "Golu gently pours a little water near the flower while the cloud gathers a few drops.",
+            "video_prompt_en": "Vertical 9:16 continuation using the exact STYLE_3D_01, CHAR_TARA and CHAR_GOLU references. Same meadow, same flower and tiny cloud, same bright daylight. Medium two-shot, slow gentle push-in. Golu arrives carrying a small leaf cup with a little clean water. He kneels and offers help; a tiny cloud gathers a few soft raindrops overhead. ONLY Golu says: मेरे पास थोड़ा पानी है, हम मदद करेंगे! Golu alone lip-syncs. Tara stays silent with a grateful smile and closed mouth. Gentle breeze, small water trickle, low hopeful music. End with the soil moist and a few raindrops falling gently. No extra voices, no text, no subtitles, no redesign."
+          },
+          {
+            "scene_id": "VIDEO_05_SCENE_03",
+            "clip_number": 3,
+            "duration_target_seconds": 10,
+            "location": "same meadow, flower now upright, gentle sunlight after a tiny shower",
+            "characters_on_screen": [
+              "CHAR_TARA",
+              "CHAR_GOLU",
+              "CHAR_MITTU"
+            ],
+            "dialogue": [
+              {
+                "line_id": "V05_S03_L01",
+                "speaker_id": "CHAR_MITTU",
+                "exact_text_hi": "थोड़ी-सी मदद से फूल फिर मुस्कुरा उठा!",
+                "subtitle_en": "A little help made the flower smile again!",
+                "delivery": "happy, warm, bright",
+                "timing_seconds": "4.0-7.5"
+              }
+            ],
+            "audio": {
+              "ambience": "fresh meadow breeze and birds",
+              "sfx": [
+                "gentle raindrops",
+                "tiny flower bloom sparkle"
+              ],
+              "music": "warm joyful resolution, low",
+              "forbidden": "Tara and Golu remain silent."
+            },
+            "continuity_start": "Flower has moist soil and a few raindrops; Golu and Tara are beside it.",
+            "continuity_end": "Flower stands upright; all three friends smile as the tiny cloud drifts overhead.",
+            "video_prompt_en": "Vertical 9:16 final continuation with exact approved references for STYLE_3D_01, CHAR_TARA, CHAR_GOLU and CHAR_MITTU. Same meadow and flower. Gentle close-up as the flower slowly lifts its head and opens fresh petals after the small shower; pull back to show Mittu joining Tara and Golu. ONLY Mittu says: थोड़ी-सी मदद से फूल फिर मुस्कुरा उठा! Mittu alone lip-syncs. Tara and Golu stay silent with closed mouths, smiling. Fresh breeze, birds, gentle raindrops and one tiny bloom sparkle; warm joyful music. End with the three friends admiring the upright flower while the tiny cloud drifts above. No extra dialogue, no text, no subtitles, no logos, no redesign."
+          }
+        ],
+        "publishing": {
+          "youtube_title": "नन्हा बादल और मीठी बारिश ☁️ | Sharing की प्यारी हिंदी कहानी",
+          "youtube_description": "एक प्यासे फूल की मदद के लिए दोस्त और एक नन्हा बादल साथ आते हैं। बच्चों के लिए बाँटने और मदद करने की सीख देती प्यारी 3D कार्टून कहानी।",
+          "youtube_hashtags": [
+            "#HindiCartoon",
+            "#SharingIsCaring",
+            "#KidsStory",
+            "#HindiKahani",
+            "#3DAnimation"
+          ],
+          "youtube_tags": [
+            "sharing story for kids hindi",
+            "kindness story hindi",
+            "little cloud cartoon",
+            "kids moral story",
+            "hindi cartoon for children",
+            "3d animation kids"
+          ],
+          "instagram_caption": "थोड़ी-सी मदद किसी के चेहरे पर मुस्कान ला सकती है ☁️🌼 नन्हे बादल की प्यारी कहानी!",
+          "instagram_hashtags": [
+            "#SharingIsCaring",
+            "#KidsReels",
+            "#HindiCartoon",
+            "#Kindness",
+            "#HindiKahani",
+            "#3DAnimation"
+          ],
+          "thumbnail_concept": "A tiny fluffy cloud releasing sparkling gentle raindrops over a revived smiling flower, Tara watching happily; bright meadow, no text.",
+          "audience_question": "आप आज किसकी छोटी-सी मदद कर सकते हैं?"
+        }
+      }
+    ]
+  }
+}
